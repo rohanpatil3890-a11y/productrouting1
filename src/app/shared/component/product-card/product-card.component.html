@@ -1,0 +1,89 @@
+<div class="row">
+    <div class="col-md-8 offset-2 p-4">
+
+        <mat-card>
+
+            <mat-card-title-group>
+                <mat-card-title>{{ product.brand }}</mat-card-title>
+                <mat-card-subtitle>{{ product.name }}</mat-card-subtitle>
+
+                <img class="card_img" mat-card-lg-image [src]="product.image" [alt]="product.name">
+            </mat-card-title-group>
+
+            <mat-card-content>
+
+                <p><strong>Category:</strong> {{ product.category }}</p>
+                <p>
+                    <strong>Status:</strong>
+                    <span class="status-badge" [ngClass]="product.isAvailable ? 'bg-success' : 'bg-danger'">
+                        {{ product.isAvailable ? 'Available' : 'Not Available' }}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Rating:</strong>
+                    {{ product.rating }} ⭐
+                </p>
+
+                <p>
+                    <strong>Price:</strong>
+                    ₹ {{ product.price }}
+                </p>
+
+                <p>
+                    <strong>Stock:</strong>
+                    {{ product.stock }}
+                </p>
+
+            </mat-card-content>
+
+            <mat-card-actions class="d-flex justify-content-end gap-2">
+                <button (click)="onRedirectToEdit()" mat-raised-button color="primary">
+                    Edit
+                </button>
+                <button (click)="onRemove()" mat-raised-button color="warn">
+                    Remove
+                </button>
+            </mat-card-actions>
+
+        </mat-card>
+
+    </div>
+</div>
+
+
+<!-- <div class="row">
+    <div class="col-md-8 offset-2">
+        <mat-card class="product-card" *ngIf="product">
+
+            <img mat-card-image [src]="product.image" [alt]="product.name">
+
+            <mat-card-content>
+                <h3>{{ product.name }}</h3>
+                <p class="category">{{ product.category }}</p>
+
+                <p><strong>Brand:</strong> {{ product.brand }}</p>
+
+                <div class="price-rating">
+                    <span class="price">₹{{ product.price }}</span>
+                    <span>
+                        <mat-icon color="warn">star</mat-icon>
+                        {{ product.rating }}
+                    </span>
+                </div>
+
+                <mat-chip [color]="product.stock > 0 ? 'primary' : 'warn'" selected>
+                    {{ product.stock > 0 ? 'In Stock' : 'Out of Stock' }}
+                </mat-chip>
+
+            </mat-card-content>
+
+            <mat-card-actions>
+                <button mat-raised-button color="primary" [disabled]="product.stock === 0">
+                    Add to Cart
+                </button>
+            </mat-card-actions>
+
+        </mat-card>
+    </div>
+</div> -->
